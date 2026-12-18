@@ -3,7 +3,23 @@ export type Example = {name:string,snippet:string}
 export const examples = [
   {
     name: "initialExample",
-    snippet: `class A { a : int = 4; }\n \nclass B extends A {\n\ta = a + 1; // equals 5\n \n\td: bool = a - a == 0; // true\n \n\te : int = a + 1; // equals 5 + 1 = 6\n \n\tfunction getCurrentValueOfA() : int { \n \t\treturn a;\n\t} \n \tf : int = getCurrentValueOfA(); // equals 5 \n\n\ta=a+1;\n\tg:int=getCurrentValueOfA(); //equals 6\n}`,
+    snippet: `class A {
+    a : int = 4;
+}
+
+class B extends A {
+    a = a + 1;               // 5
+    d : bool = (a - a) == 0; // True
+    e : int = a + 1;         // 6
+
+    function getA() : int {
+        return a;
+    }
+
+    f : int = getA();        // 5
+    a = a + 1;               // 6
+    g : int = getA();        // 6
+}`,
   },
   {
     name: "inheritance",
