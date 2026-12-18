@@ -7,8 +7,6 @@ interface OutputViewFailureProps {
 }
 
 export default function OutputViewFailure({ result }: OutputViewFailureProps) {
-  if (!result || result.success) return null;
-
   const errors = getErrors(result);
 
   const parsed = useMemo(() => {
@@ -29,45 +27,46 @@ export default function OutputViewFailure({ result }: OutputViewFailureProps) {
     return rows;
   }, [errors]);
 
+  if (!result || result.success) return null;
+
   return (
-    <div className="text-foreground max-h-full overflow-hidden">
-      <p className="text-red-400/60 text-3xl font-bold pb-5">Errors found</p>
+    <div className="text-sm">
+      <p className="mb-3 text-red-400">
+        {parsed.length} error{parsed.length === 1 ? "" : "s"}
+      </p>
 
-      {/* Scroll container */}
-      <div className="overflow-y-auto max-h-full">
-        <table className="w-full text-sm table-fixed">
-          <thead className="text-muted text-xl">
-            <tr>
-              <th className="text-left font-semibold w-16">Line</th>
-              <th className="text-left font-semibold w-16">Col</th>
-              <th className="text-left font-semibold ">Message</th>
+      <table className="w-full table-fixed font-mono">
+        <thead className="text-muted text-xs">
+          <tr className="border-b border-line">
+            <th className="text-left font-normal w-12 pb-1">line</th>
+            <th className="text-left font-normal w-12 pb-1">col</th>
+            <th className="text-left font-normal pb-1">message</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {parsed.map((e, idx) => (
+            <tr
+              key={`${e.line ?? "?"}:${e.col ?? "?"}:${idx}`}
+              className="align-top border-b border-line"
+            >
+              <td className="text-muted py-1.5">{e.line ?? "-"}</td>
+              <td className="text-muted py-1.5">{e.col ?? "-"}</td>
+              <td className="py-1.5 whitespace-normal break-words">
+                {e.message}
+              </td>
             </tr>
-          </thead>
+          ))}
 
-          <tbody>
-            {parsed.map((e, idx) => (
-              <tr
-                key={`${e.line ?? "?"}:${e.col ?? "?"}:${idx}`}
-                className="text-lg"
-              >
-                <td className="text-muted py-2">{e.line ?? "—"}</td>
-                <td className="text-muted py-2">{e.col ?? "—"}</td>
-                <td className="text-foreground whitespace-normal break-words">
-                  {e.message}
-                </td>
-              </tr>
-            ))}
-
-            {parsed.length === 0 && (
-              <tr>
-                <td colSpan={3} className="text-muted">
-                  No errors returned.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          {parsed.length === 0 && (
+            <tr>
+              <td colSpan={3} className="text-muted py-1.5">
+                No errors returned.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
     </div>
   );
 }

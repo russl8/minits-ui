@@ -16,33 +16,26 @@ const AutoDemo = () => {
 
 export default function Home() {
   return (
-    <div className="h-screen flex flex-col">
+    <div className="h-dvh flex flex-col">
       <CompilationResultProvider>
         <CodeContextProvider>
           <LoadingContextProvider>
             <AutoDemo />
-            <div className="flex-1 min-h-0 flex flex-row">
-              {/* LEFT SIDE */}
-              <div className="flex flex-col min-w-full max-h-full lg:min-w-[70%]">
-                <Header />
-
-                {/* CONTENT AREA: important */}
-                <div className="flex-1 min-h-0">
-                  <div className="hidden lg:flex lg:h-full h-full">
-                    <TextEditor />
-                  </div>
-
-                  <div className="lg:hidden flex w-full h-full mb-2">
-                    <ResultView isSmall={true}/>
-                  </div>
-                </div>
+            <Header />
+            <main className="flex-1 min-h-0 flex">
+              {/* desktop: editor left, output right */}
+              <div className="hidden lg:block w-[60%] border-r border-line">
+                <TextEditor />
               </div>
-              {/* RIGHT SIDE */}
-              <div className="hidden lg:flex w-full mb-7">
-              <ResultView isSmall={false}/>  
+              <div className="hidden lg:flex flex-1 min-w-0">
+                <ResultView isSmall={false} />
               </div>
-      
-            </div>
+
+              {/* phones: the editor is one of the tabs */}
+              <div className="lg:hidden flex flex-1 min-w-0">
+                <ResultView isSmall={true} />
+              </div>
+            </main>
           </LoadingContextProvider>
         </CodeContextProvider>
       </CompilationResultProvider>

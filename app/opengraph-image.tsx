@@ -4,19 +4,18 @@ export const alt = "miniTS: a TypeScript-like language with its own interpreter,
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const kw = "#bb9af7";
-const ty = "#7dcfff";
-const num = "#ff9e64";
-const cm = "#565f89";
-const fg = "#e6e8eb";
+const kw = "#ffffff";
+const fg = "#d4d4d4";
+const dim = "#a3a3a3";
+const cm = "#5c5c5c";
 
 const CODE: Array<Array<[string, string]>> = [
   [["class ", kw], ["B ", fg], ["extends ", kw], ["A {", fg]],
-  [["  a = a + ", fg], ["1", num], [";", fg], ["  // 5", cm]],
-  [["  function ", kw], ["getA", "#7aa2f7"], ["() : ", fg], ["int", ty], [" {", fg]],
+  [["  a = a + ", fg], ["1", dim], [";", fg], ["  // 5", cm]],
+  [["  function ", kw], ["getA() : ", fg], ["int", kw], [" {", fg]],
   [["    return ", kw], ["a;", fg]],
   [["  }", fg]],
-  [["  f : ", fg], ["int", ty], [" = getA();", fg], ["  // 5", cm]],
+  [["  f : ", fg], ["int", kw], [" = getA();", fg], ["  // 5", cm]],
   [["}", fg]],
 ];
 
@@ -31,28 +30,16 @@ export default function Image() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "72px",
-          background: "#0e1116",
-          color: fg,
+          background: "#0a0a0a",
+          color: "#e5e5e5",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: 480 }}>
-          <div style={{ display: "flex", alignItems: "center", fontSize: 110, fontWeight: 800 }}>
-            mini
-            <div
-              style={{
-                display: "flex",
-                marginLeft: 10,
-                padding: "20px 8px 4px 22px",
-                background: "#7aa2f7",
-                borderRadius: 14,
-                fontSize: 66,
-              }}
-            >
-              TS
-            </div>
+          <div style={{ display: "flex", fontSize: 96, fontWeight: 700, fontFamily: "monospace" }}>
+            miniTS
           </div>
-          <div style={{ marginTop: 28, fontSize: 34, color: "#8b949e", lineHeight: 1.3 }}>
+          <div style={{ marginTop: 28, fontSize: 32, color: "#8a8a8a", lineHeight: 1.3 }}>
             A TypeScript-like language with its own interpreter, built from scratch in Java.
           </div>
         </div>
@@ -63,13 +50,11 @@ export default function Image() {
             flexDirection: "column",
             width: 540,
             padding: "28px 32px",
-            borderRadius: 18,
-            border: "2px solid #30363d",
-            background: "#0e1116",
+            border: "2px solid #262626",
+            background: "#141414",
             fontFamily: "monospace",
             fontSize: 26,
             lineHeight: 1.6,
-            boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
           }}
         >
           {CODE.map((line, i) => (

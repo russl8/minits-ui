@@ -10,48 +10,41 @@ type MiniTSValueObj = {
   value?: any;
 };
 
-
 export default function OutputViewSuccess({ result }: OutputViewSuccessProps) {
   if (!result?.success) return null;
 
   return (
-    <div className="text-foreground">
-      <p className="text-green-400/60 text-3xl font-bold pb-5">
-        Successfully Compiled
-      </p>
-
+    <div className="font-mono text-sm space-y-5">
       {(result.classes ?? []).map((cls: any) => (
-        <section key={cls.className} className="rounded-md">
-          {/* Title */}
-          <div className="text-xl">
+        <section key={cls.className}>
+          <div className="mb-1">
             <span className="text-muted">class </span>
-            <span className="text-accent font-semibold">{cls.className}</span>
+            <span className="text-foreground font-semibold">{cls.className}</span>
           </div>
 
-          {/* Vars */}
           {cls.evaluatedVars && Object.keys(cls.evaluatedVars).length > 0 ? (
-            <ul className="text-foreground mb-4">
-              {Object.entries(cls.evaluatedVars).map(
-                ([varName, valueObj]: any) => (
-                  <li key={varName}>
-                    <span className="text-foreground font-semibold">
-                      {varName}
-                    </span>
-                    <span className="text-muted">{" = "}</span>
-
-                    <span className="text-foreground">
-                      {formatValue(valueObj as MiniTSValueObj)}
-                    </span>
-
-                    <span className="text-muted">{" ("}</span>
-                    <span className="text-muted">{valueObj?.type}</span>
-                    <span className="text-muted">{")"}</span>
-                  </li>
-                )
-              )}
-            </ul>
+            <table className="w-full">
+              <tbody>
+                {Object.entries(cls.evaluatedVars).map(
+                  ([varName, valueObj]: any) => (
+                    <tr key={varName} className="align-top">
+                      <td className="w-px pl-4 pr-3 py-0.5 whitespace-nowrap">
+                        {varName}
+                      </td>
+                      <td className="pr-3 py-0.5 break-all">
+                        <span className="text-muted">= </span>
+                        {formatValue(valueObj as MiniTSValueObj)}
+                      </td>
+                      <td className="w-px py-0.5 text-right text-muted whitespace-nowrap">
+                        {formatType(valueObj?.type)}
+                      </td>
+                    </tr>
+                  )
+                )}
+              </tbody>
+            </table>
           ) : (
-            <div className="text-muted">No evaluated variables.</div>
+            <div className="pl-4 text-muted">no variables</div>
           )}
         </section>
       ))}
@@ -59,6 +52,12 @@ export default function OutputViewSuccess({ result }: OutputViewSuccessProps) {
   );
 }
 
+// INT -> int, LIST_CHAR -> list[char]
+function formatType(t: unknown): string {
+  if (typeof t !== "string") return "";
+  if (t.startsWith("LIST_")) return `list[${t.slice(5).toLowerCase()}]`;
+  return t.toLowerCase();
+}
 
 function formatValue(valueObj: MiniTSValueObj): string {
   const t = valueObj?.type;
@@ -72,9 +71,8 @@ function formatValue(valueObj: MiniTSValueObj): string {
   if (isListType && hasItemsArray) {
     const vals = items.map((it: any) => it?.val);
 
-    // LIST_CHAR: join into a string if it looks like characters
+    // LIST_CHAR: join into a string
     if (t === "LIST_CHAR") {
-      // your chars are coming back as "A", "B", "C"
       return `"${vals.map((x: any) => String(x ?? "")).join("")}"`;
     }
 

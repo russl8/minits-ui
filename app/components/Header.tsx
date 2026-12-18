@@ -1,54 +1,53 @@
-import { Github } from "lucide-react";
 import CompileButton from "./textEditor/CompileButton";
 import { useLoadingContext } from "./context/loadingContext";
+import { DOCS_URL, REPO_URL } from "./lib/links";
 
-const ServerStatusPill = () => {
+const ServerStatus = () => {
   const { serverStatus } = useLoadingContext();
-  const styles = {
-    waking: { dot: "bg-amber-400 animate-pulse", text: "Waking up interpreter…" },
-    ready: { dot: "bg-green-400", text: "Interpreter online" },
-    down: { dot: "bg-red-400", text: "Interpreter offline" },
+  const { dot, text } = {
+    waking: { dot: "bg-amber-400 animate-pulse", text: "waking up" },
+    ready: { dot: "bg-green-500", text: "online" },
+    down: { dot: "bg-red-500", text: "offline" },
   }[serverStatus];
 
   return (
-    <div className="flex items-center gap-2 rounded-full border border-neutral-700 bg-backgroundDark px-2 py-2 sm:px-3 sm:py-1 text-xs text-muted whitespace-nowrap">
-      <span className={`h-2 w-2 rounded-full ${styles.dot}`} />
-      <span className="hidden sm:inline">{styles.text}</span>
-    </div>
+    <span
+      className="flex items-center gap-2 text-muted"
+      title={`Interpreter ${text}`}
+    >
+      <span className={`h-1.5 w-1.5 ${dot}`} />
+      <span className="hidden sm:inline">{text}</span>
+    </span>
   );
 };
 
+const linkClass = "text-muted hover:text-foreground";
+
 export default function Header() {
   return (
-    // logo and controls share the first row; the description sits under the
-    // logo on desktop and spans the full width on phones
-    <div className="m-1 mb-0 p-1 lg:m-2 lg:mb-0 lg:p-2 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 lg:gap-x-6 lg:gap-y-2">
-      <h1 className="text-white font-bold text-3xl lg:text-5xl font-sans flex items-center">
-        mini
-        <div className="bg-accent pl-2 pt-2 pb-0.5 pr-0.5 lg:pl-3 lg:pt-3 lg:pb-1 lg:pr-1 ml-1 rounded-md flex items-center">
-          <span className="text-xl lg:text-3xl tracking-normal">TS</span>
-        </div>
-      </h1>
+    <header className="flex items-center justify-between gap-3 h-12 px-4 border-b border-line">
+      <h1 className="font-mono font-semibold text-foreground">miniTS</h1>
 
-      <div className="flex items-center justify-end gap-2 lg:gap-3 lg:row-span-2">
-        <ServerStatusPill />
+      <div className="flex items-center gap-4 text-sm">
+        <ServerStatus />
         <a
-          href="https://github.com/russl8/MiniTS"
+          href={DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          title="View source on GitHub"
-          className="flex items-center gap-2 rounded-lg border border-neutral-700 px-2 py-1.5 lg:px-3 lg:py-2 text-foreground hover:border-accent hover:text-accent transition-colors"
+          className={linkClass}
         >
-          <Github size={18} />
-          <span className="hidden sm:inline text-sm font-semibold">Source</span>
+          docs
+        </a>
+        <a
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={linkClass}
+        >
+          github
         </a>
         <CompileButton />
       </div>
-
-      <p className="col-span-2 lg:col-span-1 text-muted text-xs lg:text-sm max-w-xl">
-        A TypeScript-like language with its own interpreter, built from scratch
-        in Java.
-      </p>
-    </div>
+    </header>
   );
 }
